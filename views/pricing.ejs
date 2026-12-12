@@ -1,0 +1,78 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><%= t('价格') %></p>
+      <h1><%= t('先看能拿到什么，再谈多少钱') %></h1>
+      <p class="lead sm"><%= t('下面是常见档位；需求不一样时，按工作量折算，会先说清楚再开工。') %></p>
+    </div>
+  </section>
+
+  <section class="section pt0">
+    <div class="wrap">
+      <div class="plans">
+        <% plans.forEach(function (p) { %>
+        <article class="plan <%= p.popular ? 'popular' : '' %>">
+          <% if (p.popular) { %><span class="plan-badge"><%= L(p, 'badge') || (locale === 'en' ? 'Popular' : '推荐') %></span><% } else if (L(p, 'badge')) { %><span class="plan-badge ghost"><%= L(p, 'badge') %></span><% } %>
+          <h3><%= L(p, 'name') %></h3>
+          <div class="plan-price"><b><%= p.price %></b><span><%= L(p, 'unit') %></span></div>
+          <ul class="ticks">
+            <% lines(p, 'features').forEach(function (f) { %><li><%= f %></li><% }); %>
+          </ul>
+          <% if (L(p, 'note')) { %><p class="plan-note"><%= L(p, 'note') %></p><% } %>
+          <% if (s.orders_enabled === '1' && p.price && p.price.indexOf('面议') < 0) { %>
+          <a class="btn <%= p.popular ? 'btn-primary' : 'btn-ghost' %> btn-block" href="<%= u('/order/' + p.id) %>"><%= t('立即下单') %></a>
+          <% } else { %>
+          <a class="btn <%= p.popular ? 'btn-primary' : 'btn-ghost' %> btn-block" href="<%= u('/support') %>"><%= t('咨询这一档') %></a>
+          <% } %>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><%= t('费用说明') %></p>
+        <h2><%= t('钱花在哪，写明白') %></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th><%= t('项目') %></th><th><%= t('计费方式') %></th><th><%= t('说明') %></th></tr></thead>
+          <tbody>
+            <tr><td><%= t('固件定制编译') %></td><td><%= t('按次') %></td><td><%= t('含 3 轮调整；超出按轮次加收，改硬件平台另算') %></td></tr>
+            <tr><td><%= t('插件定制') %></td><td><%= t('按工作量') %></td><td><%= t('简单页面半天起，涉及后端与联调按天折算') %></td></tr>
+            <tr><td><%= t('线路 / 出口 IP') %></td><td><%= t('按月') %></td><td><%= t('独享 IP，按带宽与地区计价，年付有折扣') %></td></tr>
+            <tr><td><%= t('远程运维') %></td><td><%= t('按次 / 包月') %></td><td><%= t('包月含固定巡检与优先响应') %></td></tr>
+            <tr><td><%= t('加急') %></td><td><%= t('另计') %></td><td><%= t('48 小时内交付加收 30%，是否接单看当时排期') %></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <% if (faqs.length) { %>
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="section-head"><p class="eyebrow"><%= t('常见问题') %></p><h2><%= t('下单前常问') %></h2></div>
+      <div class="faq-list">
+        <% faqs.forEach(function (f) { %>
+        <details class="faq"><summary><%= L(f, 'q') %></summary><div class="faq-body"><%= L(f, 'a') %></div></details>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div><h2><%= t('不确定选哪一档？') %></h2><p><%= t('把需求写进工单，我回你一个具体数字，而不是「看情况」。') %></p></div>
+      <div class="cta-actions"><a class="btn btn-primary" href="<%= u('/support') %>"><%= t('提交需求') %></a></div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

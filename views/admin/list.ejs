@@ -1,0 +1,61 @@
+<%- include('partials/head') %>
+
+<% if (done) { %><div class="alert good">已保存。</div><% } %>
+<% if (typeof probeResult !== 'undefined' && probeResult) { %><div class="alert info">探测结果：<%= probeResult %></div><% } %>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2><%= cfg.label %></h2>
+      <p class="muted sm"><%= cfg.desc %></p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/admin/e/<%= ent %>/new">新增</a>
+  </div>
+
+  <% if (!rows.length) { %>
+    <p class="empty">还没有内容，点右上角「新增」开始。</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <% cfg.list.forEach(function (c) { %><th><%= c.label %></th><% }); %>
+          <th class="actions-col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(function (row) { %>
+        <tr>
+          <% cfg.list.forEach(function (c) { %>
+          <td data-label="<%= c.label %>">
+            <% if (c.type === 'bool') { %>
+              <form method="post" action="/admin/e/<%= ent %>/<%= row.id %>/toggle" class="inline">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="field" value="<%= c.name %>">
+                <button type="submit" class="switch <%= row[c.name] ? 'on' : '' %>" title="点击切换"><i></i></button>
+              </form>
+            <% } else if (c.name === 'status') { %>
+              <span class="status status-<%= row.status %>"><%= STATUS_TEXT[row.status] || row.status %></span>
+            <% } else if (c.name === 'latency') { %>
+              <%= row.latency %><small class="muted">ms</small>
+            <% } else { %>
+              <span class="cell-text"><%= truncate(row[c.name], 42) %></span>
+            <% } %>
+          </td>
+          <% }); %>
+          <td class="actions-col">
+            <a class="btn btn-ghost btn-xs" href="/admin/e/<%= ent %>/<%= row.id %>/edit">编辑</a>
+            <form method="post" action="/admin/e/<%= ent %>/<%= row.id %>/delete" class="inline" onsubmit="return confirm('删除后无法恢复，确认删除？');">
+              <input type="hidden" name="_csrf" value="<%= csrf %>">
+              <button type="submit" class="btn btn-danger btn-xs">删除</button>
+            </form>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</section>
+
+<%- include('partials/foot') %>

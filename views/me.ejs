@@ -1,0 +1,59 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap">
+      <div class="page-head slim">
+        <p class="eyebrow"><%= t('我的') %></p>
+        <h1><%= email %></h1>
+        <div class="hero-actions">
+          <a class="btn btn-ghost btn-sm" href="<%= u('/support') %>"><%= t('提交工单') %></a>
+          <form method="post" action="<%= u('/logout') %>" class="inline">
+            <button class="btn btn-ghost btn-sm" type="submit"><%= t('退出登录') %></button>
+          </form>
+        </div>
+      </div>
+
+      <div class="cards-2">
+        <section class="panel card plain">
+          <div class="panel-head"><h2><%= t('我的工单') %></h2></div>
+          <% if (!tickets.length) { %><p class="muted sm"><%= t('暂无记录') %></p><% } %>
+          <ul class="mini-list">
+            <% tickets.forEach(function (tk) { %>
+            <li>
+              <a href="<%= u('/ticket/' + tk.no) %>">
+                <span class="status status-<%= tk.status %>"><%= t(TICKET_STATUS[tk.status] || tk.status) %></span>
+                <span class="mini-main">
+                  <b><%= tk.subject %></b>
+                  <small><%= tk.no %> · <%= fmtDateTime(tk.created_at) %></small>
+                </span>
+              </a>
+            </li>
+            <% }); %>
+          </ul>
+        </section>
+
+        <section class="panel card plain">
+          <div class="panel-head"><h2><%= t('我的订单') %></h2></div>
+          <% if (!orders.length) { %><p class="muted sm"><%= t('暂无记录') %></p><% } %>
+          <ul class="mini-list">
+            <% orders.forEach(function (o) { %>
+            <li>
+              <a href="<%= u('/order/done/' + o.no) %>">
+                <span class="status status-<%= o.status %>"><%= t(ORDER_STATUS[o.status] || o.status) %></span>
+                <span class="mini-main">
+                  <b><%= o.plan_name %></b>
+                  <small><%= o.no %> · <%= o.price %><%= o.unit %> × <%= o.months %> · <%= fmtDateTime(o.created_at) %></small>
+                </span>
+              </a>
+            </li>
+            <% }); %>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

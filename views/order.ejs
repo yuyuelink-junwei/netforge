@@ -1,0 +1,65 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap support-grid">
+      <div class="card form-card">
+        <p class="eyebrow"><%= t('下单') %></p>
+        <h1><%= L(plan, 'name') %></h1>
+        <div class="plan-price"><b><%= plan.price %></b><span><%= L(plan, 'unit') %></span></div>
+        <ul class="ticks">
+          <% lines(plan, 'features').forEach(function (f) { %><li><%= f %></li><% }); %>
+        </ul>
+        <% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+
+        <form method="post" action="<%= u('/order') %>" class="form">
+          <input type="hidden" name="plan_id" value="<%= plan.id %>">
+          <div class="field-row">
+            <label class="field">
+              <span><%= t('姓名 / 昵称') %></span>
+              <input type="text" name="name" maxlength="40" required value="<%= form.name || '' %>">
+            </label>
+            <label class="field">
+              <span><%= t('联系方式') %></span>
+              <input type="text" name="contact" maxlength="80" required value="<%= form.contact || '' %>" placeholder="<%= t('微信 / 邮箱 / Telegram') %>">
+            </label>
+          </div>
+          <% if (plan.unit && plan.unit.indexOf('/') > -1) { %>
+          <label class="field short">
+            <span><%= t('周期（月）') %></span>
+            <input type="number" name="months" min="1" max="36" value="<%= form.months || 1 %>">
+          </label>
+          <% } else { %>
+          <input type="hidden" name="months" value="1">
+          <% } %>
+          <label class="field">
+            <span><%= t('备注（可选）') %></span>
+            <textarea name="note" rows="3" maxlength="1000" placeholder="地区 / 带宽 / 用途"><%= form.note || '' %></textarea>
+          </label>
+          <button class="btn btn-primary btn-block" type="submit"><%= t('提交订单') %></button>
+          <p class="muted xs"><%= t('目前支持线下对账：提交后我会联系你确认付款与交付方式。') %></p>
+        </form>
+      </div>
+
+      <aside class="support-side">
+        <div class="card plain">
+          <h3><%= t('订单信息') %></h3>
+          <ul class="contact-list">
+            <li><span><%= t('套餐') %></span><b><%= L(plan, 'name') %></b></li>
+            <li><span><%= t('价格') %></span><b><%= plan.price %><%= L(plan, 'unit') %></b></li>
+            <li><span><%= t('状态') %></span><b><%= t('待付款') %></b></li>
+          </ul>
+          <p class="muted xs"><%= t('提交后可以在「我的」查看进度。') %></p>
+        </div>
+        <div class="card plain">
+          <h3><%= t('登录后可随时查看') %></h3>
+          <p class="muted sm"><%= t('登录后可查看历史工单与订单。') %></p>
+          <a class="btn btn-ghost btn-block" href="<%= u('/login') %>"><%= t('登录') %></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

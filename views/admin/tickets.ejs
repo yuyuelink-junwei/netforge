@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>工单</h2>
+      <p class="muted sm">客户提交后在这里处理；回复后状态变为「处理中」，客户再回会自动回到「待处理」。</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="/admin/tickets" class="<%= filter ? '' : 'on' %>">全部 <i><%= counts.all %></i></a>
+    <a href="/admin/tickets?status=open" class="<%= filter === 'open' ? 'on' : '' %>">待处理 <i><%= counts.open %></i></a>
+    <a href="/admin/tickets?status=pending" class="<%= filter === 'pending' ? 'on' : '' %>">处理中 <i><%= counts.pending %></i></a>
+    <a href="/admin/tickets?status=closed" class="<%= filter === 'closed' ? 'on' : '' %>">已关闭 <i><%= counts.closed %></i></a>
+  </div>
+
+  <% if (!rows.length) { %>
+    <p class="empty">这个分类下还没有工单。</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>编号</th><th>主题</th><th>客户</th><th>类型</th><th>状态</th><th>时间</th><th class="actions-col">操作</th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (t) { %>
+        <tr>
+          <td data-label="编号"><code><%= t.no %></code></td>
+          <td data-label="主题"><a href="/admin/tickets/<%= t.id %>"><b><%= t.subject %></b></a></td>
+          <td data-label="客户"><%= t.name %><br><small class="muted"><%= t.contact %></small></td>
+          <td data-label="类型"><%= t.category %></td>
+          <td data-label="状态"><span class="status status-<%= t.status %>"><%= TICKET_STATUS[t.status] || t.status %></span></td>
+          <td data-label="时间"><small><%= fmtDateTime(t.created_at) %></small></td>
+          <td class="actions-col"><a class="btn btn-ghost btn-xs" href="/admin/tickets/<%= t.id %>">打开</a></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted xs">最多显示最近 200 条。</p>
+  <% } %>
+</section>
+
+<%- include('partials/foot') %>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="<%= locale === 'en' ? 'en' : 'zh-CN' %>">
+<head>
+<%
+  const brand = locale === 'en' ? (s.site_name_en || s.site_name) : s.site_name;
+  const tagline = locale === 'en' ? (s.tagline_en || s.tagline) : s.tagline;
+  const desc = (typeof description !== 'undefined' && description) ? description : (locale === 'en' ? (s.description_en || s.description) : s.description);
+  const pageTitle = title ? (title + ' · ' + brand) : (brand + ' · ' + tagline);
+  const canon = siteUrl + (locale === 'en' ? (currentPath === '/' ? '/en' : '/en' + currentPath) : currentPath);
+  const canonZh = siteUrl + currentPath;
+  const canonEn = siteUrl + (currentPath === '/' ? '/en' : '/en' + currentPath);
+%>
+<title><%= pageTitle %></title>
+<meta name="description" content="<%= desc %>">
+<meta name="keywords" content="<%= s.keywords %>">
+<link rel="canonical" href="<%= canon %>">
+<link rel="alternate" hreflang="zh-CN" href="<%= canonZh %>">
+<link rel="alternate" hreflang="en" href="<%= canonEn %>">
+<link rel="alternate" hreflang="x-default" href="<%= canonZh %>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= brand %>">
+<meta property="og:title" content="<%= pageTitle %>">
+<meta property="og:description" content="<%= desc %>">
+<meta property="og:url" content="<%= canon %>">
+<meta property="og:locale" content="<%= locale === 'en' ? 'en_US' : 'zh_CN' %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<%- s.analytics_head || '' %>
+</head>
+<body>
+<a class="skip" href="#main"><%= t('跳到正文') %></a>
+<% const notice = locale === 'en' ? (s.notice_en || '') : s.notice; %>
+<% if (notice) { %>
+<div class="notice"><span class="notice-dot"></span><%= notice %></div>
+<% } %>

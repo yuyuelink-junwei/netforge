@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<%
+  const body = locale === 'en' && post.body_en ? post.body_en : post.body;
+  const tags = post.tags ? post.tags.split(/[,，]/).filter(Boolean) : [];
+%>
+
+<main id="main">
+  <article class="article">
+    <div class="wrap narrow">
+      <a class="back" href="<%= u('/news') %>"><%= t('← 技术日志') %></a>
+      <header class="article-head">
+        <span class="post-date"><%= fmtDate(post.created_at) %></span>
+        <h1><%= L(post, 'title') %></h1>
+        <% if (tags.length) { %>
+        <span class="tags"><% tags.forEach(function (tg) { %><i><%= tg.trim() %></i><% }); %></span>
+        <% } %>
+      </header>
+      <% if (post.cover) { %><img class="article-cover" src="<%= post.cover %>" alt=""><% } %>
+      <div class="prose"><%- md(body) %></div>
+
+      <div class="article-foot">
+        <p><%= t('这篇有帮助？') %><a href="<%= u('/support') %>"><%= t('提个工单') %></a></p>
+      </div>
+    </div>
+  </article>
+
+  <% if (more.length) { %>
+  <section class="section band">
+    <div class="wrap narrow">
+      <div class="section-head"><p class="eyebrow"><%= t('继续读') %></p><h2><%= t('其他日志') %></h2></div>
+      <div class="post-list compact">
+        <% more.forEach(function (p) { %>
+        <a class="post-item" href="<%= u('/news/' + p.slug) %>">
+          <span class="post-date"><%= fmtDate(p.created_at) %></span>
+          <div><h3><%= L(p, 'title') %></h3></div>
+          <span class="post-arrow">→</span>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>

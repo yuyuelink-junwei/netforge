@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台登录 · <%= s.site_name %></title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin login-page">
+  <div class="login-box">
+    <div class="side-brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M7 24 L16 9 L25 24"/><path d="M11.5 24h9" stroke-width="2.4"/>
+          <circle cx="16" cy="9" r="2.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span><b><%= s.site_name %></b><i>管理后台</i></span>
+    </div>
+
+    <% if (changed) { %><div class="alert good">密码已更新，请用新密码登录。</div><% } %>
+    <% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+
+    <form method="post" action="/admin/login" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field"><span>账号</span><input type="text" name="username" value="<%= username %>" autocomplete="username" required autofocus></label>
+      <label class="field"><span>密码</span><input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="btn btn-primary btn-block" type="submit">登录</button>
+    </form>
+
+    <p class="muted xs center">首次部署请用 .env 中的 ADMIN_USER / ADMIN_PASS，登录后立刻改密码。</p>
+  </div>
+</body>
+</html>

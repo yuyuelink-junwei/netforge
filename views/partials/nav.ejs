@@ -1,0 +1,46 @@
+<%
+  const brand = locale === 'en' ? (s.site_name_en || s.site_name) : s.site_name;
+  const brandSub = locale === 'en' ? (s.tagline_en || 'NETWORK ENGINEERING') : s.site_name_en;
+  const isActive = (p) => currentPath === p || currentPath.startsWith(p + '/');
+  const meUrl = u('/me');
+%>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="<%= u('/') %>">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M7 24 L16 9 L25 24"/>
+          <path d="M11.5 24h9" stroke-width="2.4"/>
+          <circle cx="16" cy="9" r="2.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <b><%= brand %></b>
+        <i><%= brandSub %></i>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="<%= u('/services') %>" class="<%= isActive('/services') ? 'active' : '' %>"><%= t('服务') %></a>
+      <% if (s.show_pricing === '1') { %><a href="<%= u('/pricing') %>" class="<%= isActive('/pricing') ? 'active' : '' %>"><%= t('价格') %></a><% } %>
+      <% if (s.show_nodes === '1') { %><a href="<%= u('/nodes') %>" class="<%= isActive('/nodes') ? 'active' : '' %>"><%= t('线路') %></a><% } %>
+      <% if (s.show_news === '1') { %><a href="<%= u('/news') %>" class="<%= isActive('/news') ? 'active' : '' %>"><%= t('技术日志') %></a><% } %>
+      <a href="<%= u('/support') %>" class="<%= isActive('/support') || isActive('/ticket') ? 'active' : '' %>"><%= t('工单') %></a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang" href="<%= altUrl %>" title="Switch language"><%= locale === 'en' ? '中文' : 'EN' %></a>
+      <% if (user && user.role === 'admin') { %>
+      <a class="btn btn-ghost btn-sm" href="/admin"><%= t('后台') %></a>
+      <% } else if (user) { %>
+      <a class="btn btn-ghost btn-sm" href="<%= meUrl %>"><%= t('我的') %></a>
+      <% } else { %>
+      <a class="btn btn-ghost btn-sm" href="<%= u('/login') %>"><%= t('登录') %></a>
+      <% } %>
+      <a class="btn btn-primary btn-sm" href="<%= u('/support') %>"><%= t('提交需求') %></a>
+      <button class="nav-toggle" id="navToggle" aria-label="<%= t('展开菜单') %>" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

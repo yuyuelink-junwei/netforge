@@ -1,0 +1,94 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<%
+  const heroSub = locale === 'en' ? (s.hero_sub_en || s.hero_sub) : s.hero_sub;
+%>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><%= t('服务与交付') %></p>
+      <h1><%= t('这几件事，可以交给我') %></h1>
+      <p class="lead sm"><%= heroSub %></p>
+    </div>
+  </section>
+
+  <section class="section pt0">
+    <div class="wrap">
+      <% services.forEach(function (v, i) { %>
+      <article class="svc-row" id="svc-<%= v.id %>">
+        <div class="svc-row-info">
+          <span class="svc-icon lg"><%= v.icon || ('0' + (i + 1)) %></span>
+          <h2><%= L(v, 'title') %></h2>
+          <p><%= L(v, 'summary') %></p>
+          <% if (L(v, 'price_from')) { %><p class="svc-price-line"><b><%= L(v, 'price_from') %></b></p><% } %>
+          <a class="btn btn-ghost btn-sm" href="<%= u('/support') %>"><%= t('就这个，提需求') %></a>
+        </div>
+        <div class="svc-row-list">
+          <h4><%= t('交付内容') %></h4>
+          <ul class="ticks big">
+            <% lines(v, 'features').forEach(function (f) { %><li><%= f %></li><% }); %>
+          </ul>
+        </div>
+      </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow"><%= t('说明') %></p>
+        <h2><%= t('我能做 / 不做的边界') %></h2>
+      </div>
+      <div class="two-col">
+        <div class="card plain">
+          <h3 class="ok"><%= t('可以做') %></h3>
+          <ul class="ticks">
+            <li><%= t('固件定制编译、精简、驱动适配、预置脚本') %></li>
+            <li><%= t('LuCI 插件与自动化脚本开发，交付源码') %></li>
+            <li><%= t('合法合规业务的多地区跨境出口与独立 IP') %></li>
+            <li><%= t('分流、DNS、转发性能与稳定性调优') %></li>
+            <li><%= t('远程运维、故障排查、按次或包月') %></li>
+          </ul>
+        </div>
+        <div class="card plain">
+          <h3 class="no"><%= t('不接的事') %></h3>
+          <ul class="cross">
+            <li><%= t('违法违规用途、绕过实名与内容审查') %></li>
+            <li><%= t('攻击、扫描、批量注册等对抗性用途') %></li>
+            <li><%= t('盗版固件、闭源商业固件的破解与二次分发') %></li>
+            <li><%= t('承诺「百分百不被检测」这类无法验证的效果') %></li>
+            <li><%= t('低于成本的无理压价与无限次改需求') %></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <% if (faqs.length) { %>
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="section-head"><p class="eyebrow"><%= t('常见问题') %></p><h2><%= t('交付相关') %></h2></div>
+      <div class="faq-list">
+        <% faqs.forEach(function (f) { %>
+        <details class="faq">
+          <summary><%= L(f, 'q') %></summary>
+          <div class="faq-body"><%= L(f, 'a') %></div>
+        </details>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div><h2><%= t('先说需求，再谈价格') %></h2><p><%= t('把硬件型号和要解决的问题写进工单，我按实际情况给方案。') %></p></div>
+      <div class="cta-actions"><a class="btn btn-primary" href="<%= u('/support') %>"><%= t('提交需求') %></a><a class="btn btn-ghost" href="<%= u('/pricing') %>"><%= t('看价格') %></a></div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,73 @@
+<%- include('partials/head') %>
+
+<% if (done) { %><div class="alert good">回复已发送。</div><% } %>
+
+<div class="cards-2 ticket-detail">
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2><%= t.subject %></h2>
+        <p class="muted sm">
+          <code><%= t.no %></code> · <%= t.category %> · <span class="status status-<%= t.status %>"><%= TICKET_STATUS[t.status] || t.status %></span>
+        </p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/admin/tickets">返回列表</a>
+    </div>
+
+    <dl class="ticket-meta grid-meta">
+      <div><dt>提交人</dt><dd><%= t.name %></dd></div>
+      <div><dt>联系方式</dt><dd><%= t.contact %></dd></div>
+      <div><dt>创建</dt><dd><%= fmtDateTime(t.created_at) %></dd></div>
+      <div><dt>更新</dt><dd><%= fmtDateTime(t.updated_at) %></dd></div>
+      <div><dt>来源 IP</dt><dd><%= t.ip || '-' %></dd></div>
+    </dl>
+
+    <div class="thread">
+      <div class="msg msg-user">
+        <div class="msg-head"><b><%= t.name %></b><time><%= fmtDateTime(t.created_at) %></time></div>
+        <div class="msg-body"><%= t.body %></div>
+      </div>
+      <% messages.forEach(function (m) { %>
+      <div class="msg <%= m.role === 'admin' ? 'msg-admin' : 'msg-user' %>">
+        <div class="msg-head">
+          <b><%= m.role === 'admin' ? '我（客服）' : t.name %></b>
+          <time><%= fmtDateTime(m.created_at) %></time>
+        </div>
+        <div class="msg-body"><%= m.body %></div>
+      </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <aside class="panel side-panel">
+    <h3>回复客户</h3>
+    <form method="post" action="/admin/tickets/<%= t.id %>/reply" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field">
+        <textarea name="body" rows="8" maxlength="5000" required placeholder="写清楚结论、下一步和需要客户提供的信息"></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">发送回复</button>
+    </form>
+
+    <h3>状态</h3>
+    <form method="post" action="/admin/tickets/<%= t.id %>/status" class="status-btns">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-ghost btn-sm <%= t.status === 'open' ? 'on' : '' %>" name="status" value="open" type="submit">待处理</button>
+      <button class="btn btn-ghost btn-sm <%= t.status === 'pending' ? 'on' : '' %>" name="status" value="pending" type="submit">处理中</button>
+      <button class="btn btn-ghost btn-sm <%= t.status === 'closed' ? 'on' : '' %>" name="status" value="closed" type="submit">已关闭</button>
+    </form>
+
+    <h3>客户链接</h3>
+    <p class="hint">把这个地址发给客户，他能看进度并回复（等同凭证，勿公开）：</p>
+    <input class="copy" type="text" readonly value="<%= siteUrl %>/ticket/<%= t.no %>?t=<%= t.token %>">
+    <button class="btn btn-ghost btn-sm btn-block" type="button" data-copy="<%= siteUrl %>/ticket/<%= t.no %>?t=<%= t.token %>">复制链接</button>
+
+    <h3>危险操作</h3>
+    <form method="post" action="/admin/tickets/<%= t.id %>/delete" onsubmit="return confirm('删除工单和全部对话，无法恢复。确认？');">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-danger btn-sm btn-block" type="submit">删除工单</button>
+    </form>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

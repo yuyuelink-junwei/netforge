@@ -1,0 +1,22 @@
+{
+  "name": "netforge-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "软路由编译 / 插件定制 / 跨境线路 / 单机单IP 业务展示站（含后台内容管理与工单）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset": "node scripts/reset.js",
+    "backup": "bash scripts/backup.sh"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "ejs": "3.1.10",
+    "express": "4.22.3",
+    "multer": "2.5.0",
+    "nodemailer": "^10.6.6"
+  }
+}

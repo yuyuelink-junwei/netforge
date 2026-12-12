@@ -1,0 +1,43 @@
+<%- include('partials/head') %>
+
+<section class="panel">
+  <div class="panel-head">
+    <div>
+      <h2>订单</h2>
+      <p class="muted sm">客户从套餐页提交的订单；付款走线下，收到款项后把状态改为「已付款」，交付后改为「已交付」。</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="/admin/orders" class="<%= filter ? '' : 'on' %>">全部 <i><%= counts.all %></i></a>
+    <% ['pending','paid','delivered','cancelled'].forEach(function (k) { %>
+    <a href="/admin/orders?status=<%= k %>" class="<%= filter === k ? 'on' : '' %>"><%= ORDER_STATUS[k] %> <i><%= counts[k] %></i></a>
+    <% }); %>
+  </div>
+
+  <% if (!rows.length) { %>
+    <p class="empty">这个分类下还没有订单。</p>
+  <% } else { %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>订单号</th><th>套餐</th><th>客户</th><th>周期</th><th>状态</th><th>时间</th><th class="actions-col">操作</th></tr></thead>
+      <tbody>
+        <% rows.forEach(function (o) { %>
+        <tr>
+          <td data-label="订单号"><code><%= o.no %></code></td>
+          <td data-label="套餐"><b><%= o.plan_name %></b><br><small class="muted"><%= o.price %><%= o.unit %></small></td>
+          <td data-label="客户"><%= o.name %><br><small class="muted"><%= o.contact %></small></td>
+          <td data-label="周期"><%= o.months %> 个月</td>
+          <td data-label="状态"><span class="status status-<%= o.status %>"><%= ORDER_STATUS[o.status] || o.status %></span></td>
+          <td data-label="时间"><small><%= fmtDateTime(o.created_at) %></small></td>
+          <td class="actions-col"><a class="btn btn-ghost btn-xs" href="/admin/orders/<%= o.id %>">打开</a></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted xs">最多显示最近 200 条。</p>
+  <% } %>
+</section>
+
+<%- include('partials/foot') %>

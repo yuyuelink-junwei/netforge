@@ -1,0 +1,31 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap narrow auth-wrap">
+      <div class="card form-card">
+        <p class="eyebrow"><%= t('登录') %></p>
+        <h1><%= t('登录后可查看历史工单与订单。') %></h1>
+        <% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+        <form method="post" action="<%= u('/login') %>" class="form">
+          <input type="hidden" name="next" value="<%= next %>">
+          <label class="field">
+            <span><%= t('邮箱地址') %></span>
+            <input type="email" name="email" required autocomplete="username" autofocus>
+          </label>
+          <label class="field">
+            <span><%= t('密码') %></span>
+            <input type="password" name="password" required autocomplete="current-password">
+          </label>
+          <button class="btn btn-primary btn-block" type="submit"><%= t('登录') %></button>
+        </form>
+        <p class="muted sm center">
+          <%= t('没有账号？') %> <a href="<%= u('/register') %>"><%= t('注册') %></a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,75 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap narrow">
+      <% if (isNew) { %>
+      <div class="alert good">
+        <%= t('工单已提交，编号') %> <b><%= ticket.no %></b>。 <%= t('请收藏当前页面地址，或记住工单号 + 联系方式，之后随时查询进度。') %>
+      </div>
+      <% } %>
+
+      <div class="ticket-head">
+        <div>
+          <span class="ticket-no"><%= t('工单') %> <b><%= ticket.no %></b></span>
+          <h1><%= t.subject %></h1>
+        </div>
+        <span class="status status-<%= ticket.status %>"><%= t(TICKET_STATUS[ticket.status] || ticket.status) %></span>
+      </div>
+
+      <dl class="ticket-meta">
+        <div><dt><%= t('提交人') %></dt><dd><%= ticket.name %></dd></div>
+        <div><dt><%= t('联系方式') %></dt><dd><%= ticket.contact %></dd></div>
+        <div><dt><%= t('类型') %></dt><dd><%= t(ticket.category) %></dd></div>
+        <div><dt><%= t('创建时间') %></dt><dd><%= fmtDateTime(ticket.created_at) %></dd></div>
+        <div><dt><%= t('最近更新') %></dt><dd><%= fmtDateTime(ticket.updated_at) %></dd></div>
+      </dl>
+
+      <div class="thread">
+        <div class="msg msg-user">
+          <div class="msg-head"><b><%= ticket.name %></b><time><%= fmtDateTime(ticket.created_at) %></time></div>
+          <div class="msg-body"><%= ticket.body %></div>
+        </div>
+
+        <% messages.forEach(function (m) { %>
+        <div class="msg <%= m.role === 'admin' ? 'msg-admin' : 'msg-user' %>">
+          <div class="msg-head">
+            <b><%= m.role === 'admin' ? (locale === 'en' ? 'Support' : '客服回复') : ticket.name %></b>
+            <time><%= fmtDateTime(m.created_at) %></time>
+          </div>
+          <div class="msg-body"><%= m.body %></div>
+        </div>
+        <% }); %>
+      </div>
+
+      <% if (ticket.status === 'closed') { %>
+      <div class="alert warn"><%= t('这个工单已关闭。有新问题可以继续回复，会自动重新打开。') %></div>
+      <% } %>
+
+      <form method="post" action="<%= u('/ticket/' + ticket.no + '/reply') %>" class="form card plain">
+        <input type="hidden" name="t" value="<%= token %>">
+        <label class="field">
+          <span><%= t('补充说明') %></span>
+          <textarea name="body" rows="4" maxlength="5000" required placeholder="<%= t('补充信息、发测试地址、或回复处理结果') %>"></textarea>
+        </label>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit"><%= t('发送') %></button>
+        </div>
+      </form>
+
+      <div class="ticket-actions">
+        <% if (ticket.status !== 'closed') { %>
+        <form method="post" action="<%= u('/ticket/' + ticket.no + '/close') %>" onsubmit="return confirm('确认已解决并关闭工单？');">
+          <input type="hidden" name="t" value="<%= token %>">
+          <button class="btn btn-ghost btn-sm" type="submit"><%= t('问题已解决，关闭工单') %></button>
+        </form>
+        <% } %>
+        <a class="btn btn-ghost btn-sm" href="<%= u('/support') %>"><%= t('再提一个') %></a>
+        <span class="muted xs"><%= t('这个页面地址就是你的凭证，别弄丢也别外传。') %></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,82 @@
+<%- include('partials/head') %>
+
+<% if (done) { %><div class="alert good">设置已保存，前台即时生效。</div><% } %>
+<% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+<% if (typeof notifyResult !== 'undefined' && notifyResult) { %><div class="alert info">通知测试：<%= notifyResult %></div><% } %>
+
+<form method="post" action="/admin/settings" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <% groups.forEach(function (g) { %>
+  <section class="panel">
+    <div class="panel-head"><h2><%= g.group %></h2></div>
+    <div class="grid-2">
+      <% g.items.forEach(function (it) { %>
+        <% if (it.type === 'switch') { %>
+          <label class="check-field">
+            <input type="checkbox" name="<%= it.k %>" value="1" <%= values[it.k] === '1' ? 'checked' : '' %>>
+            <span><%= it.label %><% if (it.hint) { %><small class="hint"><%= it.hint %></small><% } %></span>
+          </label>
+        <% } else if (it.type === 'textarea') { %>
+          <div class="field span-2">
+            <label for="s-<%= it.k %>"><%= it.label %></label>
+            <textarea id="s-<%= it.k %>" name="<%= it.k %>" rows="<%= it.rows || 3 %>"><%= values[it.k] || '' %></textarea>
+            <% if (it.hint) { %><p class="hint"><%= it.hint %></p><% } %>
+          </div>
+        <% } else { %>
+          <div class="field">
+            <label for="s-<%= it.k %>"><%= it.label %></label>
+            <input id="s-<%= it.k %>" type="text" name="<%= it.k %>" value="<%= values[it.k] || '' %>">
+            <% if (it.hint) { %><p class="hint"><%= it.hint %></p><% } %>
+          </div>
+        <% } %>
+      <% }); %>
+    </div>
+  </section>
+  <% }); %>
+
+  <div class="form-bar">
+    <button class="btn btn-primary" type="submit">保存设置</button>
+    <span class="muted sm">保存后不需重启，前台刷新即生效。</span>
+  </div>
+</form>
+
+<section class="panel">
+  <div class="panel-head"><h2>修改密码</h2></div>
+  <form method="post" action="/admin/password" class="form grid-3">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="field"><label for="p-old">当前密码</label><input id="p-old" type="password" name="old" autocomplete="current-password" required></div>
+    <div class="field"><label for="p-new">新密码（≥8 位）</label><input id="p-new" type="password" name="next" autocomplete="new-password" minlength="8" required></div>
+    <div class="field"><label for="p-again">再输一次</label><input id="p-again" type="password" name="again" autocomplete="new-password" minlength="8" required></div>
+    <div class="form-bar span-3">
+      <button class="btn btn-primary" type="submit">更新密码</button>
+      <span class="muted sm">当前账号：<%= account.username %>；改完需要重新登录。</span>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>通知与探活测试</h2></div>
+  <div class="quick">
+    <form method="post" action="/admin/notify/test">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-ghost btn-sm" type="submit">发一条测试通知</button>
+    </form>
+    <form method="post" action="/admin/probe/run">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-ghost btn-sm" type="submit">立即探测所有线路</button>
+    </form>
+    <a class="btn btn-ghost btn-sm" href="/admin/e/nodes">配置线路探测</a>
+  </div>
+  <p class="muted xs" style="margin-top:10px">通知渠道留空即跳过；邮件需要填 SMTP 主机、账号与密码/授权码。</p>
+</section>
+
+<section class="panel">
+  <div class="panel-head"><h2>数据与备份</h2></div>
+  <p class="muted sm">
+    所有内容与工单存在 <code>data/site.db</code>（SQLite），上传图片在 <code>public/uploads/</code>。<br>
+    备份这两个位置即可完整还原；建议每天用 <code>sqlite3 data/site.db ".backup backup.db"</code> 或直接复制整目录。
+  </p>
+</section>
+
+<%- include('partials/foot') %>

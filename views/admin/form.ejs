@@ -1,0 +1,68 @@
+<%- include('partials/head') %>
+
+<% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+
+<form method="post" action="/admin/e/<%= ent %>/save" enctype="multipart/form-data" class="panel form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="id" value="<%= row.id || '' %>">
+
+  <% cfg.fields.forEach(function (f) { %>
+    <% if (f.type === 'checkbox') { %>
+      <label class="check-field">
+        <input type="checkbox" name="<%= f.name %>" value="1" <%= row[f.name] ? 'checked' : '' %>>
+        <span><%= f.label %></span>
+      </label>
+    <% } else if (f.type === 'textarea') { %>
+      <div class="field">
+        <label for="f-<%= f.name %>"><%= f.label %></label>
+        <textarea id="f-<%= f.name %>" name="<%= f.name %>" rows="<%= f.rows || 4 %>"><%= row[f.name] || '' %></textarea>
+        <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+      </div>
+    <% } else if (f.type === 'select') { %>
+      <div class="field">
+        <label for="f-<%= f.name %>"><%= f.label %></label>
+        <select id="f-<%= f.name %>" name="<%= f.name %>">
+          <% (f.options || []).forEach(function (o) { %>
+          <option value="<%= o[0] %>" <%= String(row[f.name]) === String(o[0]) ? 'selected' : '' %>><%= o[1] %></option>
+          <% }); %>
+        </select>
+      </div>
+    <% } else if (f.type === 'number') { %>
+      <div class="field short">
+        <label for="f-<%= f.name %>"><%= f.label %></label>
+        <input id="f-<%= f.name %>" type="number" name="<%= f.name %>" value="<%= row[f.name] != null && row[f.name] !== '' ? row[f.name] : '' %>">
+        <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+      </div>
+    <% } else if (f.type === 'image') { %>
+      <div class="field">
+        <label for="f-<%= f.name %>"><%= f.label %></label>
+        <input id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= row[f.name] || '' %>" placeholder="/uploads/xxx.png 或 https://...">
+        <div class="file-row">
+          <input type="file" name="<%= f.name %>_file" accept="image/*">
+          <span class="hint">上传后会自动填到上面（≤4MB）</span>
+        </div>
+        <% if (row[f.name]) { %><img class="thumb" src="<%= row[f.name] %>" alt=""><% } %>
+      </div>
+    <% } else { %>
+      <div class="field">
+        <label for="f-<%= f.name %>"><%= f.label %></label>
+        <input id="f-<%= f.name %>" type="text" name="<%= f.name %>" value="<%= row[f.name] || '' %>" placeholder="<%= f.placeholder || '' %>">
+        <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %>
+      </div>
+    <% } %>
+  <% }); %>
+
+  <div class="form-bar">
+    <button class="btn btn-primary" type="submit">保存</button>
+    <a class="btn btn-ghost" href="/admin/e/<%= ent %>">取消</a>
+  </div>
+</form>
+
+<% if (!isNew) { %>
+<form method="post" action="/admin/e/<%= ent %>/<%= row.id %>/delete" class="danger-zone" onsubmit="return confirm('删除后无法恢复，确认删除？');">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <button class="btn btn-danger btn-sm" type="submit">删除这项内容</button>
+</form>
+<% } %>
+
+<%- include('partials/foot') %>

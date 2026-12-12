@@ -1,0 +1,30 @@
+[Unit]
+Description=NetForge site (router firmware / links showcase + admin)
+Documentation=file:///opt/netforge/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netforge
+Group=netforge
+WorkingDirectory=/opt/netforge
+EnvironmentFile=/opt/netforge/.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node /opt/netforge/server.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=10
+
+# 最小权限
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/netforge/data /opt/netforge/public/uploads
+
+# 小内存实例的兜底
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

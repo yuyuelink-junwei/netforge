@@ -1,0 +1,233 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<%
+  const heroBadge = locale === 'en' ? (s.hero_badge_en || s.hero_badge) : s.hero_badge;
+  const heroTitle = locale === 'en' ? (s.hero_title_en || s.hero_title) : s.hero_title;
+  const heroSub = locale === 'en' ? (s.hero_sub_en || s.hero_sub) : s.hero_sub;
+  const cta1 = locale === 'en' ? (s.hero_cta1_en || s.hero_cta1) : s.hero_cta1;
+  const cta2 = locale === 'en' ? (s.hero_cta2_en || s.hero_cta2) : s.hero_cta2;
+  const steps = [
+    ['01', t('说需求和环境'), t('型号、平台、网口、现在卡在哪。不清楚也没关系，可以先聊。')],
+    ['02', t('出方案和报价'), t('说清楚能做什么、做不到什么、多少钱、多久交付。')],
+    ['03', t('编译与交付'), t('交付镜像/插件/线路，附刷机、回滚与验证步骤。')],
+    ['04', t('验收与运维'), t('按步骤自查，有问题在 SLA 内修；长期可挂运维。')],
+  ];
+  const stats = [
+    [s.stat1, locale === 'en' ? s.stat1_label_en : s.stat1_label],
+    [s.stat2, locale === 'en' ? s.stat2_label_en : s.stat2_label],
+    [s.stat3, locale === 'en' ? s.stat3_label_en : s.stat3_label],
+  ];
+%>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="badge"><span class="dot"></span><%= heroBadge %></span>
+        <h1 class="hero-title"><%= heroTitle %></h1>
+        <p class="lead"><%= heroSub %></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="<%= u(s.hero_cta1_url) %>"><%= cta1 %></a>
+          <a class="btn btn-ghost" href="<%= u(s.hero_cta2_url) %>"><%= cta2 %></a>
+        </div>
+        <ul class="stats">
+          <% stats.forEach(function (st) { %>
+          <li><b><%= st[0] %></b><span><%= st[1] %></span></li>
+          <% }); %>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="term">
+          <div class="term-bar">
+            <span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span>
+            <em>build@netforge ~ /openwrt</em>
+          </div>
+          <div class="term-body"><span class="term-line"><span class="c-p">$</span> ./build.sh --target x86_64 --profile slim</span>
+<span class="term-line"><span class="c-d">[info]</span> target     x86_64 · N100</span>
+<span class="term-line"><span class="c-d">[info]</span> kernel     6.6, trimmed 3 items</span>
+<span class="term-line"><span class="c-o">[ok]</span>   packages   42 / 42 built</span>
+<span class="term-line"><span class="c-o">[ok]</span>   ipk        4 signed packages</span>
+<span class="term-line"><span class="c-o">[ok]</span>   image      netforge-x86_64.img</span>
+<span class="term-line"><span class="c-d">[info]</span>   size       121 MB (was 812 MB)</span>
+<span class="term-line"><span class="c-a">[next]</span> flashing notes written to README</span>
+<span class="term-line"></span>
+<span class="term-line"><span class="c-p">$</span> <span class="caret"></span></span>
+</div>
+        </div>
+        <div class="hero-chips">
+          <span>OpenWrt</span><span>ImmortalWrt</span><span>LuCI</span><span>sing-box</span><span>N100 / J4125</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><%= t('服务能力') %></p>
+        <h2><%= t('从固件到线路，一次说清楚') %></h2>
+        <p class="section-sub"><%= t('不是卖模板，是按你的硬件和使用方式来配。每一项都能单独做，也能打包一起交付。') %></p>
+      </div>
+
+      <div class="svc-grid">
+        <% services.forEach(function (v, i) { %>
+        <article class="card svc" style="--i:<%= i %>">
+          <div class="svc-top">
+            <span class="svc-icon"><%= v.icon || ('0' + (i + 1)) %></span>
+            <% if (L(v, 'price_from')) { %><span class="svc-price"><%= L(v, 'price_from') %></span><% } %>
+          </div>
+          <h3><%= L(v, 'title') %></h3>
+          <p class="svc-sum"><%= L(v, 'summary') %></p>
+          <ul class="ticks">
+            <% lines(v, 'features').forEach(function (f) { %><li><%= f %></li><% }); %>
+          </ul>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow"><%= t('交付流程') %></p>
+        <h2><%= t('四步，不来回扯皮') %></h2>
+      </div>
+      <div class="steps">
+        <% steps.forEach(function (st) { %>
+        <div class="step">
+          <span class="step-no"><%= st[0] %></span>
+          <h4><%= st[1] %></h4>
+          <p><%= st[2] %></p>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <% if (s.show_nodes === '1' && nodes.length) { %>
+  <section class="section" id="nodes">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div>
+          <p class="eyebrow"><%= t('线路状态') %></p>
+          <h2><%= t('出口都在哪，延迟多少') %></h2>
+        </div>
+        <a class="link-more" href="<%= u('/nodes') %>"><%= t('全部线路 →') %></a>
+      </div>
+      <div class="node-table">
+        <% nodes.slice(0, 5).forEach(function (n) { %>
+        <div class="node-row">
+          <span class="node-name"><i class="st-<%= n.status %>"></i><b><%= n.name %></b></span>
+          <span class="node-region"><%= L(n, 'region') %></span>
+          <span class="node-bw"><%= n.bandwidth %></span>
+          <span class="node-lat">
+            <em class="bar"><i style="width:<%= Math.min(100, Math.round(n.latency / 2.6)) %>%"></i></em>
+            <b><%= n.latency %><small>ms</small></b>
+          </span>
+          <span class="node-state st-text-<%= n.status %>"><%= t(STATUS_TEXT[n.status] || n.status) %></span>
+        </div>
+        <% }); %>
+      </div>
+      <p class="table-note"><%= t('延迟为参考值，实际取决于你所在地区与运营商；维护中的线路当天不接新单。') %></p>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (s.show_pricing === '1' && plans.length) { %>
+  <section class="section band" id="pricing">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div>
+          <p class="eyebrow"><%= t('价格') %></p>
+          <h2><%= t('明码标价，改需求再算') %></h2>
+        </div>
+        <a class="link-more" href="<%= u('/pricing') %>"><%= t('看详细对比 →') %></a>
+      </div>
+      <div class="plans">
+        <% plans.forEach(function (p) { %>
+        <article class="plan <%= p.popular ? 'popular' : '' %>">
+          <% if (p.popular) { %><span class="plan-badge"><%= L(p, 'badge') || (locale === 'en' ? 'Popular' : '推荐') %></span><% } else if (L(p, 'badge')) { %><span class="plan-badge ghost"><%= L(p, 'badge') %></span><% } %>
+          <h3><%= L(p, 'name') %></h3>
+          <div class="plan-price"><b><%= p.price %></b><span><%= L(p, 'unit') %></span></div>
+          <ul class="ticks">
+            <% lines(p, 'features').forEach(function (f) { %><li><%= f %></li><% }); %>
+          </ul>
+          <% if (L(p, 'note')) { %><p class="plan-note"><%= L(p, 'note') %></p><% } %>
+          <% if (s.orders_enabled === '1' && p.price && p.price.indexOf('面议') < 0) { %>
+          <a class="btn <%= p.popular ? 'btn-primary' : 'btn-ghost' %> btn-block" href="<%= u('/order/' + p.id) %>"><%= t('立即下单') %></a>
+          <% } else { %>
+          <a class="btn <%= p.popular ? 'btn-primary' : 'btn-ghost' %> btn-block" href="<%= u('/support') %>"><%= t('咨询这一档') %></a>
+          <% } %>
+        </article>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (s.show_news === '1' && posts.length) { %>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head row-head">
+        <div>
+          <p class="eyebrow"><%= t('技术日志') %></p>
+          <h2><%= t('踩过的坑，写下来') %></h2>
+        </div>
+        <a class="link-more" href="<%= u('/news') %>"><%= t('全部日志 →') %></a>
+      </div>
+      <div class="post-grid">
+        <% posts.forEach(function (p) { %>
+        <a class="post-card" href="<%= u('/news/' + p.slug) %>">
+          <span class="post-date"><%= fmtDate(p.created_at) %></span>
+          <h3><%= L(p, 'title') %></h3>
+          <p><%= truncate(L(p, 'summary'), 70) %></p>
+          <% if (p.tags) { %>
+          <span class="tags"><% p.tags.split(/[,，]/).filter(Boolean).forEach(function (tg) { %><i><%= tg.trim() %></i><% }); %></span>
+          <% } %>
+        </a>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <% if (s.show_faq === '1' && faqs.length) { %>
+  <section class="section band">
+    <div class="wrap narrow">
+      <div class="section-head">
+        <p class="eyebrow"><%= t('常见问题') %></p>
+        <h2><%= t('先看这几条') %></h2>
+      </div>
+      <div class="faq-list">
+        <% faqs.forEach(function (f, i) { %>
+        <details class="faq" <%= i === 0 ? 'open' : '' %>>
+          <summary><%= L(f, 'q') %></summary>
+          <div class="faq-body"><%= L(f, 'a') %></div>
+        </details>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <div>
+        <h2><%= t('有具体需求？直接开个工单') %></h2>
+        <p><%= t('写清硬件和使用场景，我会先判断可行性再报价，不合适会直接说。') %></p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="<%= u('/support') %>"><%= t('提交需求') %></a>
+        <% if (s.contact_email) { %><a class="btn btn-ghost" href="mailto:<%= s.contact_email %>"><%= t('发邮件') %></a><% } %>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+
+<% if (done) { %><div class="alert good">订单已更新。</div><% } %>
+
+<div class="cards-2">
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <h2><%= o.plan_name %></h2>
+        <p class="muted sm"><code><%= o.no %></code> · <span class="status status-<%= o.status %>"><%= ORDER_STATUS[o.status] || o.status %></span></p>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="/admin/orders">返回列表</a>
+    </div>
+
+    <dl class="ticket-meta grid-meta">
+      <div><dt>客户</dt><dd><%= o.name %></dd></div>
+      <div><dt>联系方式</dt><dd><%= o.contact %></dd></div>
+      <div><dt>套餐</dt><dd><%= o.plan_name %></dd></div>
+      <div><dt>价格</dt><dd><%= o.price %><%= o.unit %></dd></div>
+      <div><dt>周期</dt><dd><%= o.months %> 个月</dd></div>
+      <div><dt>创建</dt><dd><%= fmtDateTime(o.created_at) %></dd></div>
+      <div><dt>更新</dt><dd><%= fmtDateTime(o.updated_at) %></dd></div>
+      <div><dt>来源用户</dt><dd><%= o.user_id ? '用户 #' + o.user_id : '游客' %></dd></div>
+    </dl>
+
+    <% if (o.note) { %><div class="alert info">客户备注：<%= o.note %></div><% } %>
+    <% if (o.admin_note) { %><div class="alert good">给客户看的备注：<%= o.admin_note %></div><% } %>
+  </section>
+
+  <aside class="panel side-panel">
+    <h3>更新状态</h3>
+    <form method="post" action="/admin/orders/<%= o.id %>" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div class="field">
+        <label for="ost">状态</label>
+        <select id="ost" name="status">
+          <% Object.keys(ORDER_STATUS).forEach(function (k) { %>
+          <option value="<%= k %>" <%= o.status === k ? 'selected' : '' %>><%= ORDER_STATUS[k] %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="field">
+        <label for="onote">客户可见备注</label>
+        <textarea id="onote" name="admin_note" rows="4" maxlength="2000" placeholder="付款账号 / 交付时间 / 需要客户补充的信息"><%= o.admin_note %></textarea>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">保存</button>
+    </form>
+
+    <h3>危险操作</h3>
+    <form method="post" action="/admin/orders/<%= o.id %>/delete" onsubmit="return confirm('删除订单，无法恢复。确认？');">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <button class="btn btn-danger btn-sm btn-block" type="submit">删除订单</button>
+    </form>
+  </aside>
+</div>
+
+<%- include('partials/foot') %>

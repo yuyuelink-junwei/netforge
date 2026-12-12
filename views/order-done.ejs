@@ -1,0 +1,34 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="alert good">
+        <%= t('订单已提交') %>，<%= t('订单号') %> <b><%= order.no %></b>。
+      </div>
+
+      <div class="card plain">
+        <h1><%= order.plan_name %></h1>
+        <dl class="ticket-meta">
+          <div><dt><%= t('套餐') %></dt><dd><%= order.plan_name %></dd></div>
+          <div><dt><%= t('价格') %></dt><dd><%= order.price %><%= order.unit %></dd></div>
+          <div><dt><%= t('周期（月）') %></dt><dd><%= order.months %></dd></div>
+          <div><dt><%= t('状态') %></dt><dd><span class="status status-<%= order.status %>"><%= t(ORDER_STATUS[order.status] || order.status) %></span></dd></div>
+          <div><dt><%= t('提交人') %></dt><dd><%= order.name %></dd></div>
+          <div><dt><%= t('联系方式') %></dt><dd><%= order.contact %></dd></div>
+          <div><dt><%= t('时间') %></dt><dd><%= fmtDateTime(order.created_at) %></dd></div>
+        </dl>
+        <% if (order.note) { %><p class="muted sm"><%= t('备注') %>：<%= order.note %></p><% } %>
+        <% if (order.admin_note) { %><p class="alert info"><%= order.admin_note %></p><% } %>
+        <p class="muted sm"><%= t('下单后我会联系你确认付款与交付。') %></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="<%= u('/me') %>"><%= t('查看我的订单') %></a>
+          <a class="btn btn-ghost" href="<%= u('/pricing') %>"><%= t('价格') %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

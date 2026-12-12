@@ -1,0 +1,57 @@
+<%
+  const brand = locale === 'en' ? (s.site_name_en || s.site_name) : s.site_name;
+  const footText = locale === 'en' ? (s.footer_text_en || s.footer_text) : s.footer_text;
+  const hours = locale === 'en' ? (s.contact_hours_en || s.contact_hours) : s.contact_hours;
+%>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M7 24 L16 9 L25 24"/><path d="M11.5 24h9" stroke-width="2.4"/>
+            <circle cx="16" cy="9" r="2.6" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-text"><b><%= brand %></b><i><%= s.tagline && locale === 'en' ? 'NETFORGE' : s.site_name_en %></i></span>
+      </div>
+      <p class="foot-desc"><%= footText %></p>
+    </div>
+
+    <div class="foot-col">
+      <h4><%= t('服务') %></h4>
+      <a href="<%= u('/services') %>"><%= t('软路由系统编译') %></a>
+      <a href="<%= u('/services') %>"><%= t('插件定制开发') %></a>
+      <a href="<%= u('/nodes') %>"><%= t('线路与出口 IP') %></a>
+      <a href="<%= u('/pricing') %>"><%= t('价格与交付') %></a>
+    </div>
+
+    <div class="foot-col">
+      <h4><%= t('支持') %></h4>
+      <a href="<%= u('/support') %>"><%= t('提交工单') %></a>
+      <a href="<%= u('/support') %>"><%= t('查询工单进度') %></a>
+      <a href="<%= u('/news') %>"><%= t('技术日志') %></a>
+      <a href="/admin"><%= t('后台管理') %></a>
+    </div>
+
+    <div class="foot-col">
+      <h4><%= t('联系') %></h4>
+      <% if (s.contact_email) { %><a href="mailto:<%= s.contact_email %>"><%= s.contact_email %></a><% } %>
+      <% if (s.contact_wechat) { %><span><%= t('微信') %> <b><%= s.contact_wechat %></b></span><% } %>
+      <% if (s.contact_tg) { %><span>Telegram <b><%= s.contact_tg %></b></span><% } %>
+      <% if (s.contact_qq) { %><span>QQ <b><%= s.contact_qq %></b></span><% } %>
+      <span class="muted"><%= hours %></span>
+    </div>
+  </div>
+
+  <div class="wrap foot-bottom">
+    <span>© <%= year %> <%= brand %>. <%= t('保留所有权利。') %></span>
+    <span class="foot-legal">
+      <% if (s.icp) { %><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener"><%= s.icp %></a><% } %>
+      <% if (s.police_icp) { %><span><%= s.police_icp %></span><% } %>
+    </span>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

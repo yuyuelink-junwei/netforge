@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><%= t('技术日志') %></p>
+      <h1><%= t('编译、分流、线路，踩坑记录') %></h1>
+      <p class="lead sm"><%= locale === 'en' ? total + ' posts — real problems and how they were solved, no ads.' : '共 ' + total + ' 篇。都是实际遇到的问题和解决过程，不放广告。' %></p>
+    </div>
+  </section>
+
+  <section class="section pt0">
+    <div class="wrap">
+      <% if (!posts.length) { %>
+        <p class="muted center"><%= t('还没有发布文章。') %></p>
+      <% } %>
+      <div class="post-list">
+        <% posts.forEach(function (p) { %>
+        <a class="post-item" href="<%= u('/news/' + p.slug) %>">
+          <span class="post-date"><%= fmtDate(p.created_at) %></span>
+          <div>
+            <h3><%= L(p, 'title') %></h3>
+            <p><%= truncate(L(p, 'summary'), 110) %></p>
+          </div>
+          <span class="post-arrow">→</span>
+        </a>
+        <% }); %>
+      </div>
+
+      <% if (pages > 1) { %>
+      <nav class="pager">
+        <% if (page > 1) { %><a class="btn btn-ghost btn-sm" href="<%= u('/news') %>?page=<%= page - 1 %>"><%= t('上一页') %></a><% } %>
+        <span><%= locale === 'en' ? 'Page ' + page + ' / ' + pages : '第 ' + page + ' / ' + pages + ' 页' %></span>
+        <% if (page < pages) { %><a class="btn btn-ghost btn-sm" href="<%= u('/news') %>?page=<%= page + 1 %>"><%= t('下一页') %></a><% } %>
+      </nav>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

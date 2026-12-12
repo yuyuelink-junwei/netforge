@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · 后台 · <%= s.site_name %></title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="side-brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M7 24 L16 9 L25 24"/><path d="M11.5 24h9" stroke-width="2.4"/>
+          <circle cx="16" cy="9" r="2.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span><b><%= s.site_name %></b><i>管理后台</i></span>
+    </div>
+
+    <nav class="side-nav">
+      <a href="/admin" class="<%= currentPath === '/admin' ? 'on' : '' %>"><span>概览</span></a>
+      <a href="/admin/tickets" class="<%= currentPath.startsWith('/admin/tickets') ? 'on' : '' %>">
+        <span>工单</span>
+        <% var openCount = (typeof stats !== 'undefined' && stats && stats.ticketsOpen) || 0; %>
+        <% if (openCount) { %><i class="pill"><%= openCount %></i><% } %>
+      </a>
+      <a href="/admin/orders" class="<%= currentPath.startsWith('/admin/orders') ? 'on' : '' %>"><span>订单</span></a>
+
+      <p class="side-label">内容</p>
+      <a href="/admin/e/services" class="<%= currentPath.startsWith('/admin/e/services') ? 'on' : '' %>"><span>服务项目</span></a>
+      <a href="/admin/e/plans" class="<%= currentPath.startsWith('/admin/e/plans') ? 'on' : '' %>"><span>价格套餐</span></a>
+      <a href="/admin/e/nodes" class="<%= currentPath.startsWith('/admin/e/nodes') ? 'on' : '' %>"><span>线路状态</span></a>
+      <a href="/admin/e/faqs" class="<%= currentPath.startsWith('/admin/e/faqs') ? 'on' : '' %>"><span>常见问题</span></a>
+      <a href="/admin/e/posts" class="<%= currentPath.startsWith('/admin/e/posts') ? 'on' : '' %>"><span>技术日志</span></a>
+
+      <p class="side-label">站点</p>
+      <a href="/admin/settings" class="<%= currentPath === '/admin/settings' ? 'on' : '' %>"><span>站点设置</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <a href="/" target="_blank" rel="noopener">查看前台 ↗</a>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button type="submit" class="link-danger">退出登录</button>
+      </form>
+      <span class="who"><%= user ? user.username : '' %></span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="菜单">☰</button>
+      <h1><%= title %></h1>
+      <div class="top-actions">
+        <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">前台</a>
+      </div>
+    </header>
+    <div class="content">

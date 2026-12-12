@@ -1,0 +1,110 @@
+<%- include('partials/head') %>
+<%- include('partials/nav') %>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow"><%= t('提交需求') %></p>
+      <h1><%= t('把事情写清楚，回复更快') %></h1>
+      <p class="lead sm"><%= t('提交后会得到一个工单号，凭工单号和联系方式随时回来看进度。') %></p>
+    </div>
+  </section>
+
+  <section class="section pt0">
+    <div class="wrap support-grid">
+      <div class="card form-card">
+        <% if (error) { %><div class="alert bad"><%= error %></div><% } %>
+        <% if (s.tickets_enabled !== '1') { %><div class="alert warn">当前暂未开放在线工单，请通过右侧联系方式直接联系。</div><% } %>
+
+        <form method="post" action="<%= u('/support') %>" class="form" <%= s.tickets_enabled !== '1' ? 'onsubmit="return false"' : '' %>>
+          <div class="field-row">
+            <label class="field">
+              <span><%= t('怎么称呼你') %></span>
+              <input type="text" name="name" maxlength="40" required value="<%= form.name || '' %>" placeholder="<%= t('老王 / 技术负责人') %>">
+            </label>
+            <label class="field">
+              <span><%= t('联系方式') %></span>
+              <input type="text" name="contact" maxlength="80" required value="<%= form.contact || '' %>" placeholder="<%= t('微信 / 邮箱 / Telegram') %>">
+            </label>
+          </div>
+
+          <label class="field">
+            <span><%= t('需求类型') %></span>
+            <select name="category">
+              <% categories.forEach(function (c) { %>
+              <option value="<%= c %>" <%= form.category === c ? 'selected' : '' %>><%= t(c) %></option>
+              <% }); %>
+            </select>
+          </label>
+
+          <label class="field">
+            <span><%= t('一句话说需求') %></span>
+            <input type="text" name="subject" maxlength="120" required value="<%= form.subject || '' %>" placeholder="<%= t('N100 四网口，想要精简固件 + 分流规则') %>">
+          </label>
+
+          <label class="field">
+            <span><%= t('详细说明') %></span>
+            <textarea name="body" rows="8" maxlength="5000" required placeholder="<%= t('硬件型号 / CPU 平台 / 网口数量 / 现在用的固件 / 具体卡在哪 / 期望交付时间') %>"><%= form.body || '' %></textarea>
+          </label>
+
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit" <%= s.tickets_enabled !== '1' ? 'disabled' : '' %>><%= t('提交工单') %></button>
+            <span class="muted sm"><%= t('提交即表示你已阅读并同意右侧的说明。') %></span>
+          </div>
+        </form>
+      </div>
+
+      <aside class="support-side">
+        <div class="card plain">
+          <h3><%= t('直接联系') %></h3>
+          <ul class="contact-list">
+            <% if (s.contact_email) { %><li><span><%= t('邮箱') %></span><b><%= s.contact_email %></b></li><% } %>
+            <% if (s.contact_wechat) { %><li><span><%= t('微信') %></span><b><%= s.contact_wechat %></b></li><% } %>
+            <% if (s.contact_tg) { %><li><span>Telegram</span><b><%= s.contact_tg %></b></li><% } %>
+            <% if (s.contact_qq) { %><li><span>QQ</span><b><%= s.contact_qq %></b></li><% } %>
+            <li><span><%= t('服务时间') %></span><b><%= locale === 'en' ? (s.contact_hours_en || s.contact_hours) : s.contact_hours %></b></li>
+          </ul>
+        </div>
+
+        <div class="card plain">
+          <h3><%= t('查已有工单') %></h3>
+          <% if (user) { %>
+          <p class="muted sm"><a href="<%= u('/me') %>"><%= t('我的工单') %></a> · <%= t('登录后可查看历史工单与订单。') %></p>
+          <% } %>
+          <form method="post" action="<%= u('/ticket/lookup') %>" class="form tight">
+            <label class="field"><span><%= t('工单号') %></span><input type="text" name="no" required placeholder="NF261213AB12"></label>
+            <label class="field"><span><%= t('提交时留的联系方式') %></span><input type="text" name="contact" required></label>
+            <button class="btn btn-ghost btn-block" type="submit"><%= t('查询进度') %></button>
+          </form>
+          <p class="muted xs"><%= t('提交成功后请保存页面地址，或记住工单号。') %></p>
+        </div>
+
+        <div class="card plain">
+          <h3><%= t('提交前请确认') %></h3>
+          <ul class="ticks">
+            <li><%= t('需求仅用于合法合规的商业场景') %></li>
+            <li><%= t('不涉及破解、攻击、批量注册等用途') %></li>
+            <li><%= t('报价前我会先判断可行性，做不了会直说') %></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <% if (faqs.length) { %>
+  <section class="section band">
+    <div class="wrap narrow">
+      <div class="section-head"><p class="eyebrow"><%= t('常见问题') %></p><h2><%= t('提交之前先看') %></h2></div>
+      <div class="faq-list">
+        <% faqs.forEach(function (f) { %>
+        <details class="faq"><summary><%= L(f, 'q') %></summary><div class="faq-body"><%= L(f, 'a') %></div></details>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+  <% } %>
+</main>
+
+<%- include('partials/footer') %>
